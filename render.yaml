@@ -1,0 +1,133 @@
+
+services:
+  - type: web
+    name: discovery-server
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: MODULE
+        value: discovery-server
+
+  - type: web
+    name: auth-service
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: MODULE
+        value: auth-service
+      - key: EUREKA_REGISTER
+        value: "false"
+      - key: EUREKA_FETCH
+        value: "false"
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: DB_URL
+        value: jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/dailyflow_auth?sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3
+      - key: DB_USERNAME
+        value: RE2mRj2B9dzyptj.root
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: user-service
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: MODULE
+        value: user-service
+      - key: EUREKA_REGISTER
+        value: "false"
+      - key: EUREKA_FETCH
+        value: "false"
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: DB_URL
+        value: jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/dailyflow_user?sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3
+      - key: DB_USERNAME
+        value: RE2mRj2B9dzyptj.root
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: task-service
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: MODULE
+        value: task-service
+      - key: EUREKA_REGISTER
+        value: "false"
+      - key: EUREKA_FETCH
+        value: "false"
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: DB_URL
+        value: jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/dailyflow_task?sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3
+      - key: DB_USERNAME
+        value: RE2mRj2B9dzyptj.root
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: notification-service
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: MODULE
+        value: notification-service
+      - key: EUREKA_REGISTER
+        value: "false"
+      - key: EUREKA_FETCH
+        value: "false"
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: DB_URL
+        value: jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/dailyflow_notification?sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3
+      - key: DB_USERNAME
+        value: RE2mRj2B9dzyptj.root
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: api-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: MODULE
+        value: api-gateway
+      - key: AUTH_SERVICE_URL
+        sync: false
+      - key: USER_SERVICE_URL
+        sync: false
+      - key: TASK_SERVICE_URL
+        sync: false
+      - key: NOTIFICATION_SERVICE_URL
+        sync: false
