@@ -17,6 +17,7 @@ spring:
                 allowedOrigins:
                   - "http://localhost:4200"
                   - "https://dailyflow-frontend-eight.vercel.app"
+                  - "https://dailyflow-frontend-a0w3xg5wn-khanwaqas444s-projects.vercel.app"
                 allowedMethods:
                   - GET
                   - POST
